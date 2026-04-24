@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Voucher</title>
+    <link rel="stylesheet" th:href="@{/resource/style.css}">
+</head>
+<body>
+<div class="form-container">
+    <div class="form-card">
+        <h2 class="form-title">Tạo Voucher Mới</h2>
+
+        <form th:action="@{/merchant/voucher/save}" th:object="${voucher}" method="POST">
+
+            <div class="form-group">
+                <label for="voucherCode">Mã Voucher</label>
+                <input type="text" id="voucherCode" th:field="*{voucherCode}" placeholder="SUMMER2026" required>
+            </div>
+
+            <div class="form-group">
+                <label for="discountAmount">Số tiền giảm</label>
+                <input type="number" id="discountAmount" th:field="*{discountAmount}" min="0" placeholder="0" required>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="active" th:field="*{active}">
+                <label for="active">Kích hoạt ngay</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Lưu Voucher</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
